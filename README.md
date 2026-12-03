@@ -1,5 +1,6 @@
 # ha-printer-scanner-card
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![HACS Validation](https://github.com/juju35/ha-printer-scanner-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-printer-scanner-card/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-printer-scanner-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-printer-scanner-card/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-printer-scanner-card)](https://github.com/juju35/ha-printer-scanner-card/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-printer-scanner-card/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-printer-scanner-card/main/images/icon.svg" alt="Printer Card" width="120"></p>
 
@@ -85,6 +87,7 @@ With an HP Printer integration or Brother and IPP both set up for the same print
 
 ## Installation
 
+<!-- ha-marketplace:exclude-start -->
 ### Via the Marketplace (recommended)
 
 Click the button below to add the repository directly:
@@ -99,6 +102,7 @@ Or manually:
 4. Clear your browser cache and refresh
 
 The Marketplace registers the dashboard resource for you.
+<!-- ha-marketplace:exclude-end -->
 
 ### Upgrading from `ha-printer-card`
 
@@ -109,6 +113,7 @@ The repository was renamed from `ha-printer-card` to `ha-printer-scanner-card` i
 
 Then clear your browser cache and refresh. The card types (`custom:printer-card`, `custom:printer-mini-card`) are unchanged: your dashboards need no other edit.
 
+<!-- ha-marketplace:exclude-start -->
 ### Manual
 
 1. Download `printer-card.js` and the `printer-card.i18n.*.js` translation files from the [latest release](https://github.com/juju35/ha-printer-scanner-card/releases/latest)
@@ -117,6 +122,7 @@ Then clear your browser cache and refresh. The card types (`custom:printer-card`
    - URL: `/local/printer-card.js`
    - Type: **JavaScript Module**
 4. Clear your browser cache and refresh
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
