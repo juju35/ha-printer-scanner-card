@@ -1102,11 +1102,12 @@ export class PrinterCard extends HTMLElement {
       '.alerts.reports { margin-top: 6px; } .alert.report { color: var(--secondary-text-color); padding-top: 2px; padding-bottom: 2px; }' +
       '.alert.ok { color: var(--secondary-text-color); } .alert.ok ha-icon { color: var(--success-color, #43a047); }' +
       // Scan section: segmented choices and buttons, never filled (ha-* charter): an outline on a see-through face, the
-      // choice made and the Scan button with an accent outline. The 13 px text keeps the 14 px line of the former 12 px.
+      // choice made and the Scan button with an accent outline. Same heights as with the former 12 px text: a 16 px line,
+      // and Roboto's 13 px text sitting high on it, more padding above than below so it shows centred.
       '.scan-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; flex-wrap: wrap; }' +
       '.scan-lbl { font-size: 12px; color: var(--secondary-text-color); min-width: 72px; }' +
       '.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }' +
-      '.seg-b, .scan-btn, .scan-dl { font: inherit; font-size: 13px; font-weight: 500; line-height: 14px; cursor: pointer; border-radius: 18px; padding: 3px 10px;' +
+      '.seg-b, .scan-btn, .scan-dl { font: inherit; font-size: 13px; font-weight: 500; line-height: 16px; cursor: pointer; border-radius: 18px; padding: 4px 10px 0;' +
         ' color: var(--primary-text-color); border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); background: transparent;' +
         ' display: inline-flex; align-items: center; gap: 4px; }' +
       '.seg-b:not(:disabled):hover, .scan-btn:not(:disabled):hover, .scan-dl:hover { background: color-mix(in srgb, var(--primary-color, #03a9f4) 8%, transparent);' +
@@ -1114,7 +1115,7 @@ export class PrinterCard extends HTMLElement {
       '.seg-b.on { border-color: color-mix(in srgb, var(--primary-color, #03a9f4) 60%, transparent); color: color-mix(in srgb, var(--primary-color, #03a9f4) 40%, var(--primary-text-color, #212121)); }' +
       '.seg-b:disabled, .scan-btn:disabled { opacity: .5; cursor: default; }' +
       '.scan-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }' +
-      '.scan-btn { padding: 5px 12px; }' +
+      '.scan-btn { padding: 6px 12px 4px; }' +
       '.scan-btn.primary { border-color: color-mix(in srgb, var(--primary-color, #03a9f4) 60%, transparent); color: color-mix(in srgb, var(--primary-color, #03a9f4) 40%, var(--primary-text-color, #212121)); }' +
       '.scan-btn.primary ha-icon, .scan-dl ha-icon { color: var(--primary-color, #03a9f4); }' +
       '.scan-btn ha-icon, .scan-dl ha-icon { --mdc-icon-size: 16px; }' +
@@ -1124,7 +1125,7 @@ export class PrinterCard extends HTMLElement {
       '.scan-file { display: flex; align-items: center; gap: 6px; font-size: 13px; min-width: 0; }' +
       '.scan-file > ha-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color); flex: none; }' +
       '.scan-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }' +
-      '.scan-dl { flex: none; }' +
+      '.scan-dl { flex: none; padding: 4px 10px 2px; }' +
       // The screen keeps the status color but stops pulsing; levels and hovers change without motion.
       '@media (prefers-reduced-motion: reduce) { .pic.busy .screen, .spin { animation: none; } .pic, .level { transition: none; } }' +
       (this._config?.illustration === false ? '' : HP_BANNER_STYLES) +
