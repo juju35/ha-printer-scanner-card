@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.2 - 2026-12-12
+
+### Fixes
+- Translations: a card built before its language file had loaded (masonry view, cached view, cold start of the companion app) is now redrawn in its language too, attached to the page or not. A language file that fails to load is fetched again (after 1, 2, 4, 8 then 16 s), and the language picked in Home Assistant is preloaded along with the page's.
+- Buttons follow the ha-* charter: an outline on a see-through face, never filled. The scan choices made and the Scan button get an accent outline, Add page and Download a neutral one; the power button, when on, a green outline; the confirmation's Cancel is neutral and its Turn off button red. 18 px radius and 13 px text for the text buttons, same height; hover tints the face lightly.
+
 ## 2.18.1 - 2026-12-10
 
 ### Fixes

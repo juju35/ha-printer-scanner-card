@@ -1371,3 +1371,19 @@ test("power_entity: power button on both cards, on at once, off after a confirma
   assert.match(mini(on.hass, { power_entity: "switch.printer_plug" }).shadowRoot.innerHTML, /class="pw on" data-power="switch.printer_plug"/);
   assert.doesNotMatch(render(on.hass).shadowRoot.innerHTML, /data-power=/);
 });
+
+test("charter: no filled button — an outline on a see-through face, at rest and active, in the card, the scan section and the popup", () => {
+  for (const card of [render(mockHass()), mini(mockHass())]) {
+    const css = styleOf(card);
+    // Every rule that styles a button (outside of hover) leaves its face see-through.
+    for (const [, sel, body] of css.matchAll(/([^{}]*(?:\.mbtn|\.seg-b|\.scan-btn|\.scan-dl|(?<!\.banner > )\.pw)[^{}]*)\{([^}]*)\}/g)) {
+      if (/:hover|\.banner/.test(sel)) continue;
+      const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+      if (bg) assert.equal(bg[1].trim(), "transparent", `${sel.trim()} is filled: ${bg[1]}`);
+    }
+    assert.match(css, /\.mbtn \{[^}]*border-radius: 18px;[^}]*border: 1px solid color-mix\(in srgb, var\(--primary-text-color, #212121\) 18%, transparent\)/);
+    assert.match(css, /\.mbtn\.primary \{ border-color: color-mix\(in srgb, var\(--error-color, #db4437\) 60%, transparent\)/);
+    assert.match(css, /\.seg-b\.on \{ border-color: color-mix\(in srgb, var\(--primary-color, #03a9f4\) 60%, transparent\)/);
+    assert.match(css, /\.scan-btn\.primary \{ border-color: color-mix\(in srgb, var\(--primary-color, #03a9f4\) 60%, transparent\)/);
+  }
+});

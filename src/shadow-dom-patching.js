@@ -1041,9 +1041,9 @@ export class PrinterCard extends HTMLElement {
       '.pw { all: unset; flex: none; box-sizing: border-box; cursor: pointer; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;' +
         ' color: var(--secondary-text-color); box-shadow: inset 0 0 0 1px var(--divider-color, rgba(127,127,127,.3)); }' +
       '.pw ha-icon { --mdc-icon-size: 16px; }' +
-      '.pw.on { color: var(--success-color, #43a047); background: color-mix(in srgb, var(--success-color, #43a047) 14%, transparent); box-shadow: none; }' +
+      '.pw.on { color: var(--success-color, #43a047); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success-color, #43a047) 60%, transparent); }' +
       '.pw:not([disabled]):hover { background: color-mix(in srgb, var(--secondary-text-color) 16%, transparent); }' +
-      '.pw.on:not([disabled]):hover { background: color-mix(in srgb, var(--success-color, #43a047) 24%, transparent); }' +
+      '.pw.on:not([disabled]):hover { background: color-mix(in srgb, var(--success-color, #43a047) 8%, transparent); }' +
       '.pw[disabled] { opacity: .45; cursor: default; }' +
       '.pw:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 1px; }' +
       // The confirmation popup, at the top of the card (it stays in view when the card is long).
@@ -1054,10 +1054,13 @@ export class PrinterCard extends HTMLElement {
         ' background: var(--card-background-color, #1c1c1c); color: var(--primary-text-color); box-shadow: 0 8px 30px rgba(0,0,0,.4); }' +
       '.modal .msg { font-size: 14px; line-height: 1.4; }' +
       '.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }' +
-      '.mbtn { all: unset; cursor: pointer; padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 500;' +
-        ' background: var(--secondary-background-color, rgba(127,127,127,.12)); color: var(--primary-text-color); }' +
-      '.mbtn.primary { background: color-mix(in srgb, var(--error-color, #db4437) 16%, transparent); color: var(--error-color, #db4437); }' +
-      '.mbtn:hover { filter: brightness(1.08); }' +
+      // No filled button (ha-* charter): an outline on a see-through face, 1 px less padding so the size is kept; the
+      // confirmation's button (turning the printer off) is the danger one, in red.
+      '.mbtn { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 13px; border-radius: 18px; font-size: 13px; font-weight: 500;' +
+        ' background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); color: var(--primary-text-color); }' +
+      '.mbtn:hover { background: color-mix(in srgb, var(--primary-color, #03a9f4) 8%, transparent); border-color: color-mix(in srgb, var(--primary-color, #03a9f4) 40%, transparent); }' +
+      '.mbtn.primary { border-color: color-mix(in srgb, var(--error-color, #db4437) 60%, transparent); color: color-mix(in srgb, var(--error-color, #db4437) 40%, var(--primary-text-color, #212121)); }' +
+      '.mbtn.primary:hover { background: color-mix(in srgb, var(--error-color, #db4437) 8%, transparent); border-color: color-mix(in srgb, var(--error-color, #db4437) 40%, transparent); }' +
       '.mbtn:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }' +
       '.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; padding: 1px 8px 1px 5px; border-radius: 12px; }' +
       '.chip ha-icon { --mdc-icon-size: 13px; flex: none; width: 13px; height: 13px; }' +
@@ -1098,18 +1101,23 @@ export class PrinterCard extends HTMLElement {
       '.alert.info ha-icon { color: var(--secondary-text-color); }' +
       '.alerts.reports { margin-top: 6px; } .alert.report { color: var(--secondary-text-color); padding-top: 2px; padding-bottom: 2px; }' +
       '.alert.ok { color: var(--secondary-text-color); } .alert.ok ha-icon { color: var(--success-color, #43a047); }' +
-      // Scan section: segmented choices and buttons tinted, never filled (like the other ha-* cards).
+      // Scan section: segmented choices and buttons, never filled (ha-* charter): an outline on a see-through face, the
+      // choice made and the Scan button with an accent outline. Same heights as with the former 12 px text: a 16 px line,
+      // and Roboto's 13 px text sitting high on it, more padding above than below so it shows centred.
       '.scan-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; flex-wrap: wrap; }' +
       '.scan-lbl { font-size: 12px; color: var(--secondary-text-color); min-width: 72px; }' +
       '.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }' +
-      '.seg-b, .scan-btn, .scan-dl { font: inherit; font-size: 12px; cursor: pointer; border-radius: 14px; padding: 3px 10px; color: var(--primary-text-color);' +
-        ' border: 1px solid var(--divider-color, rgba(128,128,128,0.3)); background: transparent; display: inline-flex; align-items: center; gap: 4px; }' +
-      '.seg-b.on { border-color: transparent; background: color-mix(in srgb, var(--primary-color, #03a9f4) 18%, transparent);' +
-        ' color: var(--primary-color, #03a9f4); font-weight: 500; }' +
+      '.seg-b, .scan-btn, .scan-dl { font: inherit; font-size: 13px; font-weight: 500; line-height: 16px; cursor: pointer; border-radius: 18px; padding: 4px 10px 0;' +
+        ' color: var(--primary-text-color); border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); background: transparent;' +
+        ' display: inline-flex; align-items: center; gap: 4px; }' +
+      '.seg-b:not(:disabled):hover, .scan-btn:not(:disabled):hover, .scan-dl:hover { background: color-mix(in srgb, var(--primary-color, #03a9f4) 8%, transparent);' +
+        ' border-color: color-mix(in srgb, var(--primary-color, #03a9f4) 40%, transparent); }' +
+      '.seg-b.on { border-color: color-mix(in srgb, var(--primary-color, #03a9f4) 60%, transparent); color: color-mix(in srgb, var(--primary-color, #03a9f4) 40%, var(--primary-text-color, #212121)); }' +
       '.seg-b:disabled, .scan-btn:disabled { opacity: .5; cursor: default; }' +
       '.scan-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }' +
-      '.scan-btn { padding: 5px 12px; font-weight: 500; }' +
-      '.scan-btn.primary { border-color: transparent; background: color-mix(in srgb, var(--primary-color, #03a9f4) 15%, transparent); color: var(--primary-color, #03a9f4); }' +
+      '.scan-btn { padding: 6px 12px 4px; }' +
+      '.scan-btn.primary { border-color: color-mix(in srgb, var(--primary-color, #03a9f4) 60%, transparent); color: color-mix(in srgb, var(--primary-color, #03a9f4) 40%, var(--primary-text-color, #212121)); }' +
+      '.scan-btn.primary ha-icon, .scan-dl ha-icon { color: var(--primary-color, #03a9f4); }' +
       '.scan-btn ha-icon, .scan-dl ha-icon { --mdc-icon-size: 16px; }' +
       '.spin { animation: hp-spin 1s linear infinite; } @keyframes hp-spin { to { transform: rotate(360deg); } }' +
       '.scan-last { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }' +
@@ -1117,7 +1125,7 @@ export class PrinterCard extends HTMLElement {
       '.scan-file { display: flex; align-items: center; gap: 6px; font-size: 13px; min-width: 0; }' +
       '.scan-file > ha-icon { --mdc-icon-size: 18px; color: var(--secondary-text-color); flex: none; }' +
       '.scan-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }' +
-      '.scan-dl { flex: none; color: var(--primary-color, #03a9f4); border-color: transparent; background: color-mix(in srgb, var(--primary-color, #03a9f4) 12%, transparent); }' +
+      '.scan-dl { flex: none; padding: 4px 10px 2px; }' +
       // The screen keeps the status color but stops pulsing; levels and hovers change without motion.
       '@media (prefers-reduced-motion: reduce) { .pic.busy .screen, .spin { animation: none; } .pic, .level { transition: none; } }' +
       (this._config?.illustration === false ? '' : HP_BANNER_STYLES) +
