@@ -161,4 +161,9 @@ export default {
   sc_color: 'Kleur',
   sc_gray: 'Grijstinten',
   sc_bw: 'Zwart-wit',
+  sp_title: 'Reservecartridges',
+  sp_stock: '{n} op voorraad',
+  sp_none: 'Geen op voorraad',
+  sp_order: 'Geen meer: bestel er een',
+  sp_lasts: 'Gaat {when} mee',
 };

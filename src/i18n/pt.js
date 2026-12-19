@@ -164,4 +164,9 @@ export default {
   sc_color: 'Cor',
   sc_gray: 'Tons de cinzento',
   sc_bw: 'Preto e branco',
+  sp_title: 'Tinteiros de reserva',
+  sp_stock: '{n} em stock',
+  sp_none: 'Nenhum em stock',
+  sp_order: 'Já não há: encomende um',
+  sp_lasts: 'Dura {when}',
 };

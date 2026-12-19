@@ -161,4 +161,9 @@ export default {
   sc_color: 'Colore',
   sc_gray: 'Scala di grigi',
   sc_bw: 'Bianco e nero',
+  sp_title: 'Cartucce di ricambio',
+  sp_stock: '{n} in scorta',
+  sp_none: 'Nessuna in scorta',
+  sp_order: 'Esaurite: ordinane una',
+  sp_lasts: 'Dura {when}',
 };

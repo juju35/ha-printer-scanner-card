@@ -161,4 +161,9 @@ export default {
   sc_color: 'Color',
   sc_gray: 'Escala de grises',
   sc_bw: 'Blanco y negro',
+  sp_title: 'Cartuchos de repuesto',
+  sp_stock: '{n} en stock',
+  sp_none: 'Ninguno en stock',
+  sp_order: 'No queda ninguno: pida uno',
+  sp_lasts: 'Dura {when}',
 };

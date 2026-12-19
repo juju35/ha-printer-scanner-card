@@ -165,4 +165,9 @@ export default {
   sc_color: 'Farve',
   sc_gray: 'Gråtoner',
   sc_bw: 'Sort-hvid',
+  sp_title: 'Ekstra patroner',
+  sp_stock: '{n} på lager',
+  sp_none: 'Ingen på lager',
+  sp_order: 'Ingen tilbage: bestil en',
+  sp_lasts: 'Holder {when}',
 };

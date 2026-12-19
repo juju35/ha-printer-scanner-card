@@ -1084,6 +1084,29 @@ test("the forecast under each tank, from one daily statistics query", async () =
   assert.doesNotMatch(render(off, { device_id: "p", show_forecast: false }).shadowRoot.innerHTML, /class="eta"/);
 });
 
+test("spare cartridges: how many at home, how long each color lasts with them, none left for a low one", async () => {
+  const hass = mockHass();
+  hass.callWS = (msg) => {
+    const out = {};
+    for (const id of msg.statistic_ids) out[id] = dailyLevels(Array.from({ length: 29 }, (_, i) => 78 - i)).map((p) => ({ start: p.t, mean: p.v }));
+    return Promise.resolve(out);
+  };
+  hass.states["input_number.spare_cyan"] = st("3");
+  const card = render(hass, { device_id: "p", language: "en", spares: { black: 2, cyan: "input_number.spare_cyan", magenta: 0 } });
+  await new Promise((r) => setTimeout(r, 10));
+  const html = card.shadowRoot.innerHTML;
+  assert.match(html, /Spare cartridges/);
+  assert.match(html, /<div class="spn" title="2 in stock">\+2<\/div>/);
+  assert.match(html, /<span class="sn">Black<\/span><span class="sc">(<span class="cart"><\/span>){2}2 in stock<\/span>/);
+  // 50 % and 1 point a day: 50 days, then 100 days for each spare.
+  assert.match(html, /Black<\/span>.*?Lasts ≈ 8 months/);
+  assert.match(html, /data-entity="input_number.spare_cyan"><span class="sw"/);
+  assert.match(html, /3 in stock/);
+  assert.match(html, /class="sp none".*?None in stock/);
+  // No `spares`: no section, no badge.
+  assert.doesNotMatch(render(mockHass(), { device_id: "p" }).shadowRoot.innerHTML, /Spare cartridges|class="spn"/);
+});
+
 // ha-hp (domain "hp"): one device, entities found by platform and translation key.
 function hpLocalHass({ status = "ready", message = "Ready", black = {}, statusExtra = {} } = {}) {
   const states = {

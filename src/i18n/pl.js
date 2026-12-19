@@ -164,4 +164,9 @@ export default {
   sc_color: 'Kolor',
   sc_gray: 'Skala szarości',
   sc_bw: 'Czarno-biały',
+  sp_title: 'Zapasowe wkłady',
+  sp_stock: '{n} w zapasie',
+  sp_none: 'Brak w zapasie',
+  sp_order: 'Brak: zamów jeden',
+  sp_lasts: 'Wystarczy na {when}',
 };

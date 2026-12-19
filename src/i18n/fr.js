@@ -168,4 +168,9 @@ export default {
   sc_color: 'Couleur',
   sc_gray: 'Niveaux de gris',
   sc_bw: 'Noir et blanc',
+  sp_title: 'Cartouches de rechange',
+  sp_stock: '{n} en stock',
+  sp_none: 'Aucune en stock',
+  sp_order: 'Plus aucune : à commander',
+  sp_lasts: 'Tient {when}',
 };

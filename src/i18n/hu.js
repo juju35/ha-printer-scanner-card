@@ -161,4 +161,9 @@ export default {
   sc_color: 'Színes',
   sc_gray: 'Szürkeárnyalatos',
   sc_bw: 'Fekete-fehér',
+  sp_title: 'Tartalékpatronok',
+  sp_stock: '{n} raktáron',
+  sp_none: 'Nincs raktáron',
+  sp_order: 'Elfogyott: rendeljen egyet',
+  sp_lasts: 'Kitart {when}',
 };

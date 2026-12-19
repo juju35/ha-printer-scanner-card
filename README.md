@@ -45,6 +45,7 @@ Pick the printer, the card finds all its entities by itself. A compact **Printer
 - **Any IPP printer**: status, ink or toner levels and paper / cover alerts for printers of any brand through the IPP integration
 - **Pictures**: a drawing per range for HP (OfficeJet, LaserJet, DeskJet / ENVY, Smart Tank), Brother (laser, inkjet), Epson (EcoTank, Expression / WorkForce) and Canon (PIXMA / MAXIFY, MegaTank, i-SENSYS), and a generic printer for the other brands, picked from the device model or chosen in the editor
 - **Brand logo** (HP, Brother, Epson or Canon) as a badge on the header printer icon
+- **Spare cartridges** (`spares`): the cartridges you keep at home, per color or code — a number, or an `input_number` / `counter` you lower when you put one in — as a *+2* badge under each tank and a section that says how long each color lasts with its spares at your pace; *None left: order one* when a low cartridge has no spare
 - **Alerts**: low or nearly empty ink, missing / used / non-HP / damaged cartridge, printhead problem, and, through the IPP integration, empty paper tray, paper jam, open cover…
 - **ePrint status**: on, off or not registered (HP cloud printing)
 - **Clickable chips**: a chip opens the more-info dialog of its entity (cartridge level, IPP printer sensor, ePrint sensor…), also from the keyboard (Tab, then Enter or Space)
@@ -173,6 +174,11 @@ entities:
   total_pages: sensor.hp_officejet_pro_9010_series_192_168_1_119_printer_total_pages
   eprint: binary_sensor.hp_officejet_pro_9010_series_192_168_1_119_eprint_status
   eprint_registration: binary_sensor.hp_officejet_pro_9010_series_192_168_1_119_eprint_registered
+# Spare cartridges at home: a number, or a helper you lower when you use one
+spares:
+  black: 2
+  cyan: input_number.spare_cyan_cartridges
+  yellow: 0
 ```
 
 ### Options reference
@@ -196,6 +202,7 @@ entities:
 | `show_forecast` | ❌ | `true` | Show under each tank when it is forecast to be empty: the drop per day since the last refill (a rise of 20 points or more), over at least a week of the last 90 days of the recorder's daily statistics; nothing for a level that doesn't go down |
 | `show_scan` | ❌ | `true` | Scan section (ha-hp printers that scan): source, format, resolution, color mode, Scan / Add a page, download link of the last scan |
 | `show_expired` | ❌ | `false` | Also alert when a cartridge's warranty date has passed |
+| `spares` | ❌ | — | Spare cartridges at home, by color (`black`, `cyan`, `magenta`, `yellow`, `photo_black`…) or by code (`PGBK`): a number or an entity holding it (`input_number`, `counter`, `sensor`). YAML only. Each spare counts as a full cartridge in *Lasts ≈ …* (needs the forecast) |
 | `low_threshold` | ❌ | `15` | Ink level (%) at or below which a cartridge is flagged as low; at 5 % or less it is nearly empty. Also the remaining life (%) at which a Brother part (drum, belt, fuser, paper feed kit) raises an alert |
 | `admin_url` | ❌ | Detected | Page opened when clicking the printer picture, e.g. `http://printer.local`. By default, the device's configuration URL or the address of its IPP sensor |
 | `power_entity` | ❌ | — | Switch (smart plug, Zigbee or other), light or input boolean that powers the printer: adds a round power button in the header, on both cards, shown even while the printer is off or offline so it can be turned back on from the card. Turning it on is immediate; turning it off asks for a confirmation at the top of the card (which warns when a job is under way) |
@@ -283,6 +290,12 @@ Printer turned off: the picture turns grey and the card says *Offline* with the 
 |---|---|---|
 | Light | <img src="https://raw.githubusercontent.com/juju35/ha-printer-scanner-card/main/screenshots/offline.png" alt="offline" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-printer-scanner-card/main/screenshots/mini-offline.png" alt="mini card offline" width="400"> |
 | Dark | <img src="https://raw.githubusercontent.com/juju35/ha-printer-scanner-card/main/screenshots/offline-dark.png" alt="offline dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-printer-scanner-card/main/screenshots/mini-offline-dark.png" alt="mini card offline dark" width="400"> |
+
+Spare cartridges at home (two black, one cyan, one magenta, no yellow while the yellow is low):
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-printer-scanner-card/main/screenshots/spares.png" alt="spare cartridges" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-printer-scanner-card/main/screenshots/spares-dark.png" alt="spare cartridges dark" width="400"> |
 
 Mini card zoomed in with its detail button (top right, click it again or anywhere outside the card to go back):
 

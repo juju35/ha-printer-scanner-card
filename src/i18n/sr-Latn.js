@@ -168,4 +168,9 @@ export default {
   sc_color: 'U boji',
   sc_gray: 'Nijanse sive',
   sc_bw: 'Crno-belo',
+  sp_title: 'Rezervni kertridži',
+  sp_stock: '{n} na zalihi',
+  sp_none: 'Nema na zalihi',
+  sp_order: 'Nema više: naručite jedan',
+  sp_lasts: 'Traje {when}',
 };

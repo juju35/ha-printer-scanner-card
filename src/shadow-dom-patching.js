@@ -333,6 +333,7 @@ export class PrinterCard extends HTMLElement {
     if (r.scan) ids.push(r.scan.source, r.scan.format, r.scan.resolution, r.scan.color, r.scan.last);
     r.inks.forEach((i) => { ids.push(i.level, i.status, i.expiry, i.pages_left); });
     (r.parts || []).forEach((p) => { ids.push(p.level); });
+    Object.values(this._config.spares || {}).forEach((v) => { if (typeof v === 'string') ids.push(v); });
     return ids.filter(Boolean);
   }
 
@@ -629,6 +630,43 @@ export class PrinterCard extends HTMLElement {
     };
   }
 
+  // `spares`: the spare cartridges at home, by the cartridge's code (PGBK) or color (black, cyan…): a number, or an
+  // entity holding it (an input_number, a counter, a sensor). Null when this cartridge has none set.
+  _spareCount(ink) {
+    var sp = this._config.spares;
+    if (!sp || typeof sp !== 'object') return null;
+    var v = (ink.tag && sp[ink.tag] !== undefined ? sp[ink.tag] : sp[ink.color]);
+    if (v === undefined || v === null || v === '') return null;
+    var n = typeof v === 'string' && v.indexOf('.') > 0 ? this._num(v) : Number(v);
+    return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : null;
+  }
+
+  // The spare cartridges section: per cartridge with `spares` set, how many are at home and how long the cartridge and
+  // its spares last at the pace of the last 90 days (each spare a full cartridge); *Order one* when none is left and the
+  // cartridge is low.
+  _sparesHtml(cartridges) {
+    var rows = cartridges.map((ink) => {
+      var n = this._spareCount(ink);
+      if (n === null) return '';
+      var k = this._inkInfo(ink);
+      var empty = this._daysToEmpty(ink);
+      var locale = hpLocale(this._lang(), this._hass);
+      // Days per percent, from the current cartridge: the spares last as long per percent.
+      var days = empty !== null && k.p > 0 ? empty * (k.p + 100 * n) / k.p : null;
+      var order = n === 0 && k.low;
+      var cls = order ? (k.crit ? 'error' : 'warn') : n === 0 ? 'none' : 'ok';
+      var count = n === 0 ? this._t(order ? 'sp_order' : 'sp_none') : this._t('sp_stock', { n: n });
+      var entity = this._config.spares[ink.tag] ?? this._config.spares[ink.color];
+      var attr = typeof entity === 'string' && entity.indexOf('.') > 0 ? ` role="button" tabindex="0" data-entity="${hpEsc(entity)}"` : '';
+      return `<div class="sp ${cls}"${attr}><span class="sw" style="background:${HP_INK_COLORS[ink.color] || HP_INK_COLORS.ink}"></span>` +
+        `<span class="sn">${hpEsc(this._inkLabel(ink))}</span>` +
+        `<span class="sc">${'<span class="cart"></span>'.repeat(Math.min(n, 5))}${hpEsc(count)}</span>` +
+        `<span class="sd">${days !== null ? hpEsc(this._t('sp_lasts', { when: hpShortDuration(locale, days) })) : ''}</span></div>`;
+    }).filter(Boolean);
+    if (!rows.length) return '';
+    return `<div class="section"><div class="section-title"><ha-icon icon="mdi:package-variant-closed"></ha-icon>${this._t('sp_title')}</div><div class="spares">${rows.join('')}</div></div>`;
+  }
+
   // Extra control at the top right of the header: none here, the mini card's zoom button.
   _corner() { return ''; }
 
@@ -807,7 +845,8 @@ export class PrinterCard extends HTMLElement {
     if (c.show_inks && cartridges.length) {
       var toner = cartridges.every((i) => i.toner);
       inksHtml = this._tanks(toner ? 'mdi:invert-colors' : 'mdi:water-outline', this._t(toner ? 'toner' : 'inks'),
-        cartridges.map((ink) => this._tank(this._inkInfo(ink), HP_INK_COLORS[ink.color], this._inkLabel(ink))));
+        cartridges.map((ink) => this._tank(this._inkInfo(ink), HP_INK_COLORS[ink.color], this._inkLabel(ink), this._spareCount(ink))));
+      inksHtml += this._sparesHtml(cartridges);
     }
     // Brother: drum, belt unit, fuser and paper feed kits, by remaining life, drawn like the cartridges.
     if (c.show_parts && parts.length) {
@@ -964,13 +1003,14 @@ export class PrinterCard extends HTMLElement {
   }
 
   // One tank filled to its level (`k` from _inkInfo), flagged when low or faulty.
-  _tank(k, fill, label) {
+  _tank(k, fill, label, spares) {
     return '<div class="ink' + (k.low ? ' low' : '') + (k.crit ? ' crit' : '') + (k.bad ? ' bad' : '') + '" title="' + hpEsc(k.title) + '">' +
       '<div class="tank"><div class="level" style="height:' + k.pct + '%;' + (k.pct > 0 ? 'min-height:3px;' : '') + 'background:' + fill + '"></div>' +
         (k.low || k.bad ? '<ha-icon class="flag" icon="mdi:alert"></ha-icon>' : '') + '</div>' +
       '<div class="pct">' + (Number.isNaN(k.p) ? '—' : `${Math.round(k.p)}<small>%</small>`) + '</div>' +
       '<div class="lbl">' + hpEsc(label) + '</div>' +
       (k.eta ? '<div class="eta">' + hpEsc(k.eta) + '</div>' : '') +
+      (spares ? '<div class="spn" title="' + hpEsc(this._t('sp_stock', { n: spares })) + '">+' + spares + '</div>' : '') +
     '</div>';
   }
 
@@ -1092,6 +1132,21 @@ export class PrinterCard extends HTMLElement {
       '.lbl { font-size: 11px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }' +
       '.eta { font-size: 10px; color: var(--secondary-text-color); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }' +
       '.ink.low .eta, .ink.crit .eta { color: var(--primary-text-color); font-weight: 500; }' +
+      '.spn { font-size: 10px; font-weight: 500; line-height: 14px; padding: 0 6px; border-radius: 7px; color: var(--secondary-text-color);' +
+        ' background: color-mix(in srgb, var(--secondary-text-color) 14%, transparent); }' +
+      '.spares { display: flex; flex-direction: column; gap: 4px; }' +
+      '.sp { display: grid; grid-template-columns: 12px minmax(0, auto) 1fr auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px;' +
+        ' font-size: 12px; background: var(--secondary-background-color, rgba(128,128,128,0.1)); }' +
+      '.sp[data-entity] { cursor: pointer; }' +
+      '.sp:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }' +
+      '.sp .sw { width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--divider-color, rgba(128,128,128,0.3)); }' +
+      '.sp .sn { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }' +
+      '.sp .sc { display: inline-flex; align-items: center; gap: 3px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; }' +
+      '.sp .cart { width: 7px; height: 11px; border-radius: 2px; background: color-mix(in srgb, var(--secondary-text-color) 45%, transparent); flex: none; }' +
+      '.sp .cart:last-of-type { margin-right: 3px; }' +
+      '.sp .sd { justify-self: end; color: var(--secondary-text-color); white-space: nowrap; }' +
+      '.sp.warn { background: color-mix(in srgb, var(--warning-color, #ffa600) 12%, transparent); } .sp.warn .sc { color: color-mix(in srgb, var(--warning-color, #ffa600) 60%, var(--primary-text-color)); font-weight: 500; }' +
+      '.sp.error { background: color-mix(in srgb, var(--error-color, #db4437) 12%, transparent); } .sp.error .sc { color: color-mix(in srgb, var(--error-color, #db4437) 60%, var(--primary-text-color)); font-weight: 500; }' +
       '.alerts { display: flex; flex-direction: column; gap: 6px; }' +
       '.alert { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 8px; border-radius: 10px;' +
         ' background: var(--secondary-background-color, rgba(128,128,128,0.1)); color: var(--primary-text-color); }' +

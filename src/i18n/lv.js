@@ -161,4 +161,9 @@ export default {
   sc_color: 'Krāsains',
   sc_gray: 'Pelēktoņu',
   sc_bw: 'Melnbalts',
+  sp_title: 'Rezerves kasetnes',
+  sp_stock: '{n} krājumā',
+  sp_none: 'Krājumā nav',
+  sp_order: 'Vairs nav: pasūtiet vienu',
+  sp_lasts: 'Pietiks {when}',
 };
