@@ -1103,6 +1103,10 @@ test("spare cartridges: how many at home, how long each color lasts with them, n
   assert.match(html, /data-entity="input_number.spare_cyan"><span class="sw"/);
   assert.match(html, /3 in stock/);
   assert.match(html, /class="sp none".*?None in stock/);
+  // Keys in any case, numbers written as text.
+  const mixed = render(mockHass(), { device_id: "p", language: "en", spares: { Black: "1", CYAN: "2.0" } }).shadowRoot.innerHTML;
+  assert.match(mixed, /<span class="sn">Black<\/span><span class="sc"><span class="cart"><\/span>1 in stock/);
+  assert.match(mixed, /<span class="sn">Cyan<\/span><span class="sc">(<span class="cart"><\/span>){2}2 in stock/);
   // No `spares`: no section, no badge.
   assert.doesNotMatch(render(mockHass(), { device_id: "p" }).shadowRoot.innerHTML, /Spare cartridges|class="spn"/);
 });

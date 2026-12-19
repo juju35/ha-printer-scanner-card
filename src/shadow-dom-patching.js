@@ -333,7 +333,7 @@ export class PrinterCard extends HTMLElement {
     if (r.scan) ids.push(r.scan.source, r.scan.format, r.scan.resolution, r.scan.color, r.scan.last);
     r.inks.forEach((i) => { ids.push(i.level, i.status, i.expiry, i.pages_left); });
     (r.parts || []).forEach((p) => { ids.push(p.level); });
-    Object.values(this._config.spares || {}).forEach((v) => { if (typeof v === 'string') ids.push(v); });
+    Object.values(this._config.spares || {}).forEach((v) => { if (typeof v === 'string' && /^[a-z_]+\.[a-z0-9_]+$/.test(v)) ids.push(v); });
     return ids.filter(Boolean);
   }
 
@@ -632,12 +632,27 @@ export class PrinterCard extends HTMLElement {
 
   // `spares`: the spare cartridges at home, by the cartridge's code (PGBK) or color (black, cyan…): a number, or an
   // entity holding it (an input_number, a counter, a sensor). Null when this cartridge has none set.
-  _spareCount(ink) {
+  // The keys are matched whatever their case (`Black`, `PGBK`, `pgbk`); a value is an entity when it reads like one
+  // (`input_number.spare_black`), else a number ("1", 2).
+  _spareValue(ink) {
     var sp = this._config.spares;
-    if (!sp || typeof sp !== 'object') return null;
-    var v = (ink.tag && sp[ink.tag] !== undefined ? sp[ink.tag] : sp[ink.color]);
-    if (v === undefined || v === null || v === '') return null;
-    var n = typeof v === 'string' && v.indexOf('.') > 0 ? this._num(v) : Number(v);
+    if (!sp || typeof sp !== 'object') return undefined;
+    var keys = {};
+    Object.keys(sp).forEach((k) => { keys[String(k).toLowerCase()] = sp[k]; });
+    var tag = ink.tag ? String(ink.tag).toLowerCase() : '';
+    var v = tag && keys[tag] !== undefined ? keys[tag] : keys[String(ink.color).toLowerCase()];
+    return v === null || v === '' ? undefined : v;
+  }
+
+  _spareEntity(ink) {
+    var v = this._spareValue(ink);
+    return typeof v === 'string' && /^[a-z_]+\.[a-z0-9_]+$/.test(v) ? v : '';
+  }
+
+  _spareCount(ink) {
+    var v = this._spareValue(ink);
+    if (v === undefined) return null;
+    var n = this._spareEntity(ink) ? this._num(v) : Number(v);
     return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : null;
   }
 
@@ -656,8 +671,8 @@ export class PrinterCard extends HTMLElement {
       var order = n === 0 && k.low;
       var cls = order ? (k.crit ? 'error' : 'warn') : n === 0 ? 'none' : 'ok';
       var count = n === 0 ? this._t(order ? 'sp_order' : 'sp_none') : this._t('sp_stock', { n: n });
-      var entity = this._config.spares[ink.tag] ?? this._config.spares[ink.color];
-      var attr = typeof entity === 'string' && entity.indexOf('.') > 0 ? ` role="button" tabindex="0" data-entity="${hpEsc(entity)}"` : '';
+      var entity = this._spareEntity(ink);
+      var attr = entity ? ` role="button" tabindex="0" data-entity="${hpEsc(entity)}"` : '';
       return `<div class="sp ${cls}"${attr}><span class="sw" style="background:${HP_INK_COLORS[ink.color] || HP_INK_COLORS.ink}"></span>` +
         `<span class="sn">${hpEsc(this._inkLabel(ink))}</span>` +
         `<span class="sc">${'<span class="cart"></span>'.repeat(Math.min(n, 5))}${hpEsc(count)}</span>` +
