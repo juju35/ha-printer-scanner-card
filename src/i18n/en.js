@@ -161,4 +161,9 @@ export default {
   sc_color: 'Color',
   sc_gray: 'Grayscale',
   sc_bw: 'Black and white',
+  sp_title: 'Spare cartridges',
+  sp_stock: '{n} in stock',
+  sp_none: 'None in stock',
+  sp_order: 'None left: order one',
+  sp_lasts: 'Lasts {when}',
 };

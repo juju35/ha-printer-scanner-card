@@ -161,4 +161,9 @@ export default {
   sc_color: 'Farebne',
   sc_gray: 'Odtiene sivej',
   sc_bw: 'Čiernobielo',
+  sp_title: 'Náhradné kazety',
+  sp_stock: '{n} na sklade',
+  sp_none: 'Žiadna na sklade',
+  sp_order: 'Už žiadna: objednajte jednu',
+  sp_lasts: 'Vydrží {when}',
 };

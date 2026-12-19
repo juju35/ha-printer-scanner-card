@@ -167,4 +167,9 @@ export default {
   sc_color: 'Färg',
   sc_gray: 'Gråskala',
   sc_bw: 'Svartvitt',
+  sp_title: 'Reservpatroner',
+  sp_stock: '{n} i lager',
+  sp_none: 'Inga i lager',
+  sp_order: 'Inga kvar: beställ en',
+  sp_lasts: 'Räcker {when}',
 };

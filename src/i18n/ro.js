@@ -161,4 +161,9 @@ export default {
   sc_color: 'Color',
   sc_gray: 'Tonuri de gri',
   sc_bw: 'Alb-negru',
+  sp_title: 'Cartușe de rezervă',
+  sp_stock: '{n} în stoc',
+  sp_none: 'Niciunul în stoc',
+  sp_order: 'Nu mai e niciunul: comandați unul',
+  sp_lasts: 'Ține {when}',
 };

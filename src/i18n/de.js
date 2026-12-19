@@ -161,4 +161,9 @@ export default {
   sc_color: 'Farbe',
   sc_gray: 'Graustufen',
   sc_bw: 'Schwarzweiß',
+  sp_title: 'Ersatzpatronen',
+  sp_stock: '{n} auf Lager',
+  sp_none: 'Keine auf Lager',
+  sp_order: 'Keine mehr: eine bestellen',
+  sp_lasts: 'Reicht {when}',
 };

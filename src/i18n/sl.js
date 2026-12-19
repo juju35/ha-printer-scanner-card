@@ -161,4 +161,9 @@ export default {
   sc_color: 'Barvno',
   sc_gray: 'Sivine',
   sc_bw: 'Črno-belo',
+  sp_title: 'Rezervne kartuše',
+  sp_stock: '{n} na zalogi',
+  sp_none: 'Nobene na zalogi',
+  sp_order: 'Ni več nobene: naročite eno',
+  sp_lasts: 'Zdrži {when}',
 };

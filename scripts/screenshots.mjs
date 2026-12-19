@@ -332,6 +332,9 @@ await render(
   [
     { file: "card", type: "printer-card", theme: "light", width: 460, config: {} },
     { file: "card-dark", type: "printer-card", theme: "dark", width: 460, config: {} },
+    // Spare cartridges at home: how many of each, and how long each color lasts with them; none left for the low one.
+    { file: "spares", type: "printer-card", theme: "light", width: 460, config: { spares: { black: 2, cyan: 1, magenta: 1, yellow: 0 } } },
+    { file: "spares-dark", type: "printer-card", theme: "dark", width: 460, config: { spares: { black: 2, cyan: 1, magenta: 1, yellow: 0 } } },
     { file: "offline", type: "printer-card", theme: "light", width: 460, config: {}, hass: { states: offline } },
     { file: "offline-dark", type: "printer-card", theme: "dark", width: 460, config: {}, hass: { states: offline } },
     { file: "ipp", type: "printer-card", theme: "light", width: 460, config: { device_id: "laser" }, hass: ipp },

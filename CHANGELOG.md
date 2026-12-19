@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.19.0 - 2026-12-19
+
+### Features
+- **Spare cartridges** (`spares`): the cartridges kept at home, per color or code — a number, or an `input_number` / `counter` lowered when one goes in. A *+2* badge under each tank, and a *Spare cartridges* section: how many of each are in stock and how long each color lasts with them at the pace of the last 90 days (each spare a full cartridge); *None left: order one* when a low cartridge has no spare. Click a row kept in a helper to open it. In every language.
+
 ## 2.18.2 - 2026-12-12
 
 ### Fixes
