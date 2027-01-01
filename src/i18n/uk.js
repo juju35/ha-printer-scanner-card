@@ -91,6 +91,7 @@ export default {
   ed_name_helper: 'Залиште порожнім, щоб використати назву пристрою',
   ed_show_image: 'Зображення принтера',
   ed_show_title: 'Заголовок',
+  ed_animations: 'Анімації',
   ed_illustration: 'Анімована ілюстрація',
   ed_illustration_theme: 'Тема ілюстрації',
   theme_auto: 'Автоматично (за темою)',

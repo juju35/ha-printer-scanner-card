@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Αφήστε κενό για να χρησιμοποιηθεί το όνομα της συσκευής',
   ed_show_image: 'Εικόνα εκτυπωτή',
   ed_show_title: 'Τίτλος',
+  ed_animations: 'Κινούμενα σχέδια',
   ed_illustration: 'Κινούμενη εικονογράφηση',
   ed_illustration_theme: 'Θέμα εικονογράφησης',
   theme_auto: 'Αυτόματο (ακολουθεί το θέμα)',

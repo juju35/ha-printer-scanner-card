@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Leeg laten om de apparaatnaam te gebruiken',
   ed_show_image: 'Afbeelding van de printer',
   ed_show_title: 'Titel',
+  ed_animations: 'Animaties',
   ed_illustration: 'Geanimeerde illustratie',
   ed_illustration_theme: 'Thema van de illustratie',
   theme_auto: 'Automatisch (volgt het thema)',

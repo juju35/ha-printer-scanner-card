@@ -90,6 +90,7 @@ export default {
   ed_name_helper: 'Оставите празно за назив уређаја',
   ed_show_image: 'Слика штампача',
   ed_show_title: 'Наслов',
+  ed_animations: 'Анимације',
   ed_illustration: 'Анимирана илустрација',
   ed_illustration_theme: 'Тема илустрације',
   theme_auto: 'Аутоматски (прати тему)',

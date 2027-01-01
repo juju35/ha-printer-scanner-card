@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Leave empty to use the device name',
   ed_show_image: 'Printer picture',
   ed_show_title: 'Title',
+  ed_animations: 'Animations',
   ed_illustration: 'Animated illustration',
   ed_illustration_theme: 'Illustration theme',
   theme_auto: 'Automatic (follows the theme)',

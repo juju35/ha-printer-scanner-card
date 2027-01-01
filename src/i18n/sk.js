@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Ponechajte prázdne pre názov zariadenia',
   ed_show_image: 'Obrázok tlačiarne',
   ed_show_title: 'Názov',
+  ed_animations: 'Animácie',
   ed_illustration: 'Animovaná ilustrácia',
   ed_illustration_theme: 'Téma ilustrácie',
   theme_auto: 'Automaticky (podľa témy)',

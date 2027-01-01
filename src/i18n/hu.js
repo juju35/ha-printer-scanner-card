@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Hagyja üresen az eszköz nevének használatához',
   ed_show_image: 'A nyomtató képe',
   ed_show_title: 'Cím',
+  ed_animations: 'Animációk',
   ed_illustration: 'Animált illusztráció',
   ed_illustration_theme: 'Illusztráció témája',
   theme_auto: 'Automatikus (a témát követi)',

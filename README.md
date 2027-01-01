@@ -192,6 +192,7 @@ spares:
 | `entity` | ❌ | — | Any entity of the printer's main device, used to find the device. YAML only (the visual editor keeps it) |
 | `name` | ❌ | Device name | Card title |
 | `illustration` | ❌ | `true` | Illustrated header (both cards, 90px): the printer's own picture on a desk in an office, the status-coloured icon with the brand logo, the name and *Status · ink N %*. `false` keeps the classic header |
+| `animations` | ❌ | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | ❌ | `auto` | Header picture by day or night: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | ❌ | `true` | Show the title in the header (e.g. `false` under a section heading of your own) |
 | `show_image` | ❌ | `true` | Show the printer picture |

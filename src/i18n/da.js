@@ -87,6 +87,7 @@ export default {
   ed_name_helper: 'Lad feltet være tomt for at bruge enhedens navn',
   ed_show_image: 'Billede af printeren',
   ed_show_title: 'Titel',
+  ed_animations: 'Animationer',
   ed_illustration: 'Animeret illustration',
   ed_illustration_theme: 'Illustrationstema',
   theme_auto: 'Automatisk (følger temaet)',

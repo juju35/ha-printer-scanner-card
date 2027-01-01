@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Atstājiet tukšu, lai izmantotu ierīces nosaukumu',
   ed_show_image: 'Printera attēls',
   ed_show_title: 'Virsraksts',
+  ed_animations: 'Animācijas',
   ed_illustration: 'Animēta ilustrācija',
   ed_illustration_theme: 'Ilustrācijas tēma',
   theme_auto: 'Automātiski (pēc tēmas)',

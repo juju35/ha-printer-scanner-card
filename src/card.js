@@ -54,5 +54,5 @@ export function hpIgnoredReasons(list) {
 
 export var HP_DEFAULTS = {
   show_title: true, show_image: true, show_inks: true, show_alerts: true, show_stats: true, show_eprint: true, show_expired: false, show_forecast: true, show_scan: true, low_threshold: 15, picture: 'auto',
-  show_reports: false, illustration: true, illustration_theme: 'auto',
+  show_reports: false, illustration: true, animations: true, illustration_theme: 'auto',
 };
