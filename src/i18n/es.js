@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Déjalo vacío para usar el nombre del dispositivo',
   ed_show_image: 'Imagen de la impresora',
   ed_show_title: 'Título',
+  ed_animations: 'Animaciones',
   ed_illustration: 'Ilustración animada',
   ed_illustration_theme: 'Tema de la ilustración',
   theme_auto: 'Automático (sigue el tema)',

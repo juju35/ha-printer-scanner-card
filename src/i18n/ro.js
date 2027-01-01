@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Lăsați gol pentru a folosi numele dispozitivului',
   ed_show_image: 'Imaginea imprimantei',
   ed_show_title: 'Titlu',
+  ed_animations: 'Animații',
   ed_illustration: 'Ilustrație animată',
   ed_illustration_theme: 'Tema ilustrației',
   theme_auto: 'Automat (urmează tema)',

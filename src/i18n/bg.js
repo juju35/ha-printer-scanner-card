@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Оставете празно, за да се използва името на устройството',
   ed_show_image: 'Изображение на принтера',
   ed_show_title: 'Заглавие',
+  ed_animations: 'Анимации',
   ed_illustration: 'Анимирана илюстрация',
   ed_illustration_theme: 'Тема на илюстрацията',
   theme_auto: 'Автоматично (следва темата)',

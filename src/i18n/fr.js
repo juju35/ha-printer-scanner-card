@@ -90,6 +90,7 @@ export default {
   ed_name_helper: 'Laisser vide pour le nom de l\'appareil',
   ed_show_image: 'Image de l\'imprimante',
   ed_show_title: 'Titre',
+  ed_animations: 'Animations',
   ed_illustration: 'Illustration animée',
   ed_illustration_theme: 'Thème de l’illustration',
   theme_auto: 'Automatique (suit le thème)',

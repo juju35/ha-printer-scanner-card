@@ -83,6 +83,7 @@ export default {
   ed_name_helper: 'Pustite prazno za ime naprave',
   ed_show_image: 'Slika tiskalnika',
   ed_show_title: 'Naslov',
+  ed_animations: 'Animacije',
   ed_illustration: 'Animirana ilustracija',
   ed_illustration_theme: 'Tema ilustracije',
   theme_auto: 'Samodejno (sledi temi)',

@@ -36,6 +36,7 @@ export class PrinterCardEditor extends HTMLElement {
       {
         type: 'grid', name: '', schema: [
           { name: 'illustration', selector: { boolean: {} } },
+          { name: 'animations', selector: { boolean: {} } },
           { name: 'show_title', selector: { boolean: {} } },
           { name: 'show_image', selector: { boolean: {} } },
           { name: 'show_inks', selector: { boolean: {} } },

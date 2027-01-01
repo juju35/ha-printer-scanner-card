@@ -89,6 +89,7 @@ export default {
   ed_name_helper: 'Lämna tomt för att använda enhetens namn',
   ed_show_image: 'Bild av skrivaren',
   ed_show_title: 'Rubrik',
+  ed_animations: 'Animationer',
   ed_illustration: 'Animerad illustration',
   ed_illustration_theme: 'Illustrationstema',
   theme_auto: 'Automatiskt (följer temat)',
