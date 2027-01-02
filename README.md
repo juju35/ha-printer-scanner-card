@@ -43,6 +43,7 @@ Pick the printer, the card finds all its entities by itself. A compact **Printer
 - **Status** with color: ready, sleeping, printing, scanning, copying, cancelling, stopped. The printer's control panel lights up in the status color and pulses while it works (steady when the system asks for reduced motion)
 - **Ink or toner levels**: one tank per cartridge, in the printer's slot order, with a warning below a configurable threshold
 - **Every ink type**: black, photo black, matte black, gray, light gray, cyan, photo / light cyan, magenta, photo / light magenta, yellow, red, orange, green, blue, violet, tri-color and chroma optimizer, each named and drawn in its own color (a photo ink is paler than its plain counterpart); two cartridges of the same color (Canon's PGBK and BK blacks) are told apart by their code. More than 6 cartridges go on two rows (8 inks: two rows of 4)
+- **Pages left**: under each cartridge, the pages the printer says it can still print (*≈ 50 pages*), when it tells them
 - **Empty forecast**: under each cartridge and part, about how long it lasts at the pace of the last 90 days (*≈ 7 weeks*; *Empty in 7 weeks (12 Mar)* on hover, with the date it runs out), from the recorder's daily statistics, a refill starting the count over
 - **Brother parts** (Brother integration): drum (or one per color), belt unit, fuser and paper feed kits by remaining life, in a *Parts* section, with an alert at the low threshold
 - **Any IPP printer**: status, ink or toner levels and paper / cover alerts for printers of any brand through the IPP integration

@@ -615,7 +615,9 @@ export class PrinterCard extends HTMLElement {
     if (Number.isNaN(low)) low = 15;
     var p = this._num(ink.level);
     var known = !Number.isNaN(p);
-    var left = Number(this._val(ink.pages_left));
+    // The pages the printer says are left: none told is not zero.
+    var left = this._avail(ink.pages_left) && this._val(ink.pages_left) !== '' ? Number(this._val(ink.pages_left)) : Number.NaN;
+    var pages = Number.isFinite(left) ? this._t('pages_left', { n: new Intl.NumberFormat(hpLocale(this._lang(), this._hass), { maximumFractionDigits: 0 }).format(left) }) : '';
     var empty = this._daysToEmpty(ink);
     var locale = hpLocale(this._lang(), this._hass);
     var when = '';
@@ -629,6 +631,7 @@ export class PrinterCard extends HTMLElement {
     }
     return {
       p: p,
+      pages,
       eta: empty === null ? '' : hpShortDuration(locale, empty),
       pct: known ? Math.max(0, Math.min(100, p)) : 0,
       low: known && p <= low,
@@ -636,7 +639,7 @@ export class PrinterCard extends HTMLElement {
       bad: (!!ink.status && this._val(ink.status) === 'off' && !hpCartridgeOk(this._hass.states[ink.status]?.attributes.state)) ||
         (!!ink.local && !!hpLocalCartridgeProblem(this._hass.states[ink.level]?.attributes)),
       title: (label || this._inkLabel(ink)) + (known ? ` · ${Math.round(p)} %` : '') +
-        (this._avail(ink.pages_left) && !Number.isNaN(left) ? ` · ${this._t('pages_left', { n: left })}` : '') +
+        (pages ? ` · ${pages}` : '') +
         (when ? ` · ${this._t('empty_in', { when: when })}` : ''),
     };
   }
@@ -1035,6 +1038,7 @@ export class PrinterCard extends HTMLElement {
         (k.low || k.bad ? '<ha-icon class="flag" icon="mdi:alert"></ha-icon>' : '') + '</div>' +
       '<div class="pct">' + (Number.isNaN(k.p) ? '—' : `${Math.round(k.p)}<small>%</small>`) + '</div>' +
       '<div class="lbl">' + hpEsc(label) + '</div>' +
+      (k.pages ? '<div class="eta pages">' + hpEsc(k.pages) + '</div>' : '') +
       (k.eta ? '<div class="eta">' + hpEsc(k.eta) + '</div>' : '') +
       (spares ? '<div class="spn" title="' + hpEsc(this._t('sp_stock', { n: spares })) + '">+' + spares + '</div>' : '') +
     '</div>';

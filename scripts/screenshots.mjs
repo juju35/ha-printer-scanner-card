@@ -215,6 +215,7 @@ add("hp", "sensor.officejet_printer_total_pages", "2148", { unit_of_measurement:
   devices[dev] = { id: dev, name: `${color[0].toUpperCase() + color.slice(1)} cartridge`, via_device_id: "hp", manufacturer: "HP" };
   add(dev, `sensor.${color}_cartridge_level`, String(level), { unit_of_measurement: "%" });
   add(dev, `sensor.${color}_cartridge_station`, String(i + 1));
+  add(dev, `sensor.${color}_cartridge_pages_left`, String(level * 11), { unit_of_measurement: "pages", state_class: "measurement" });
 });
 add("ipp", "sensor.officejet_ipp", "idle", { uri_supported: "ipp://192.168.1.30/ipp/print", options: ["idle", "printing", "stopped"], state_reason: "media-empty-error" });
 
