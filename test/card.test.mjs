@@ -1139,6 +1139,18 @@ function hpLocalHass({ status = "ready", message = "Ready", black = {}, statusEx
   return { language: "en", states, entities, devices: { h: { name: "HP OfficeJet Pro 9010 series", manufacturer: "HP", model: "HP OfficeJet Pro 9010 series" } } };
 }
 
+test("the pages left are written under the cartridge that tells them, a real zero included (#132)", () => {
+  const tanks = (pages) => {
+    const hass = hpLocalHass();
+    hass.states["sensor.oj_black_pages_remaining"] = st(pages, {});
+    const html = render(hass, {}).shadowRoot.innerHTML;
+    return [...html.matchAll(/class="eta pages">([^<]*)</g)].map((m) => m[1]);
+  };
+  assert.deepEqual(tanks("1380"), ["≈ 1,380 pages"]);
+  assert.deepEqual(tanks("0"), ["≈ 0 pages"]);
+  for (const none of ["unknown", "unavailable", "", "soon"]) assert.deepEqual(tanks(none), [], none);
+});
+
 test("ha-hp printers are found and read from their own device", () => {
   const card = render(hpLocalHass(), {});
   const r = card._resolve();

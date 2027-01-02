@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Features
+- **Pages left**: when the printer tells them, they are written under the level of each cartridge (*≈ 50 pages*), no longer in its tooltip only, which a phone never shows.
+
 ## 2.20.0 - 2027-01-01
 
 ### Features
